@@ -53,6 +53,11 @@ export default function Home() {
           >
             Logout
           </button>
+          <div style={{marginTop:'20px'}}>
+            <a href="/posts" style={{color:'green'}}>
+              View posts
+            </a>
+          </div>
         </div>
       ) : (
         <div>

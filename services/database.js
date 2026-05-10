@@ -18,10 +18,10 @@ export async function createPost(userId,userEmail, userName, content){
             }
         );
 
-        console.log('post creatd with id:',post.$id);
+        console.log('post created with id:',post.$id);
         return {success:true, post};
     } catch (error) {
-        console.error('create post error:',error.message);
+        console.log('create post error:',error.message);
         return {success:false, error:error.message};
         
     }
@@ -47,13 +47,14 @@ export async function getAllPosts() {
             posts:posts.documents
         };
     } catch (error) {
-       console.error('Get posts error:', error.message);
+       console.log('Get posts error:', error.message);
        return {success: false, error: error.message};
     }
 }
 //3.GET POSTS BY USER
 export async function getUserPosts(userId){
-    try {console.log('fetching posts for user:', userId);
+    try {
+        console.log('fetching posts for user:', userId);
 
         const posts=await databases.listDocuments(
             DATABASE_ID,
@@ -64,10 +65,11 @@ export async function getUserPosts(userId){
             ]
         );
 
-        return{succes:true,posts:posts.documents};
+        return{success:true,
+               posts:posts.documents};
         
     } catch (error) {
-        console.error('get user posts error:',error.message);
+        console.log('get user posts error:',error.message);
         return{success:false, error:error.message};
         
     }
@@ -87,7 +89,7 @@ export async function deletePost(postId){
         console.log('post deleted');
         return{success:true};
     } catch (error) {
-        console.error('delete post error:', error.message);
+        console.log('delete post error:', error.message);
         return{success:false, error:error.message};
     }
 }

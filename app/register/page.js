@@ -1,9 +1,9 @@
 'use client'
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
-import { registerUser } from "@/services/auth"
+import { registerUser } from "@/services/auth";
 
 export default function RegisterPage() {
     const [name, setName]=useState('');
@@ -84,7 +84,7 @@ return (
 
         <label>Email:</label>
         <input
-         type="text"
+         type="email"
          value={email}
          onChange={(e)=>
             setEmail(e.target.value)

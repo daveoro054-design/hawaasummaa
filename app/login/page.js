@@ -39,7 +39,7 @@ export default function LoginPage() {
                 <div style={{marginBottom:'15px'}}>
                  <label>Email:</label>
                  <input
-                  type="text"
+                  type="email"
                   value={email}
                   onChange={(e)=>
                     setEmail(e.target.value)
@@ -56,7 +56,7 @@ export default function LoginPage() {
                 </div>
                 
                 <div style={{marginBottom:'15px'}}>
-                  <label>password</label>
+                  <label>Password</label>
                 <input
                  type="password"
                  value={password}

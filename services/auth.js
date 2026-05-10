@@ -1,105 +1,94 @@
 import { account,ID } from "@/lib/appwrite";
 
-export async function registerUser(email, password, name) {
+//Registering a new user.
+export async function registerUser(name,email,password){
     try{
-        console.log('registering user:',email);
-
-        const user= await account.create(
+        console.log('Registering user:',email);
+        const user=await account.create(
             ID.unique(),
+            name,
             email,
-            password,
-            name
+            password
         );
+        console.log('user successfully created');
+        await loginUser(email,password);
+        return {success:true, userId:user.$id};
 
-        console.log('user created successfully')
-
-        await loginUser(email, password);
-
-        return {success:true, userId: user.$id}
-    }catch(error) {
-        console.log('Registeration error:', error || error.message)
-
-        return {
+    }catch(error){
+        console.log('registering error:',error || error.message);
+        return{
             success:false,
-            error: error.message || 'Registration failed. Try different email'
+            error:error.message || 'Registeration failed .Try different email.'
         }
     }
-    
 }
-
-export async function loginUser(email, password) {
+//creating login user.
+export async function loginUser(email,password){
     try {
-        
-        console.log('loggin in:', email)
+        console.log('Login in user:',email);
+        const session=await account.createEmailPasswordSession(email,password);
+        console.log('session created',session.$id);
 
-        const session = await account.createEmailPasswordSession(email, password);
-        console.log('session created', session.$id)
-
-        const user = await account.get();
-
-        console.log('loggin in as:', user.name, user.email)
-
-        return {
-            success: true,
-            user: {
-                id: user.$id,
-                email: user.email,
-                name: user.name
+        const user=await account.get();
+        console.log('login as',user.name,user.email);
+        return {success:true,
+            user:{
+                id:user.$id,
+                name:user.name,
+                email:user.email
             }
         }
-    } catch (error) {
-        console.log('login error:', error || error.message)
-
-        return {
-            success:false,
-            error: error.message || 'login failed. check email or password'
+    }catch(error){
+        console.log('login error:',error.message);
+        return {success:false,
+                error:error.message || 'Login failed. Check your passord and email.'
         }
     }
 }
-
-export async function logoutUser() {
+//Logout user.
+export async function logoutUser(){
     try {
         await account.deleteSession('current');
-        console.log('logged out successfully')
-
-        return {
-            success: true
+        console.log('logged out successfully');
+        return{
+            success:true
         }
-    } catch (error) {
-        return {
-            success: false,
-            error: error.message
+    }catch(error){
+        return{
+            success:false,
+            error:error.message
         }
     }
 }
-
-export async function getCurrentUser() {
+//Get current user.
+export async function getCurrentUser(){
     try {
-        const user = await account.get();
-        console.log('current user:', user.email, user.name)
-
-        return {
-            success: true,
-            user: {
-                id: user.$id,
-                email: user.email,
-                name: user.name
+        const user=await account.get();
+        console.log('current user:',user.name,user.email);
+        return{
+            success:true,
+            user:{
+                id:user.$id,
+                name:user.name,
+                email:user.email
             }
         }
-    } catch (error) {
-       console.log('No use logged in') 
-
-       return {
-        success: true,
-        error:"No user logged in"
-       }
+    }catch(error){
+        console.log('No user logged in');
+        return{
+            success:false,
+            error:'No user logged in'
+        }
     }
 }
 
-export async function checkAuthStatus() {
+//check if user is authenticated.
+export async function checkAuthStatus(){
     try {
         await account.get();
-    } catch (error) {
-       return false
+    }catch(error){
+        return {
+            success:false
+        }
     }
 }
